@@ -14,7 +14,9 @@ const transporter = nodemailer.createTransport({
     user: "howtosell.inquiries@gmail.com",
     pass: process.env.pass,
   },
-  connectionTimeout: 60 * 1000,
+  connectionTimeout: 5000,
+  greetingTimeout: 5000,
+  socketTimeout: 7000,
 });
 
 const escapeHtml = (value = "") =>
@@ -416,13 +418,12 @@ const sendEmail = async ({
     "",
     "Best regards,",
     "The HowToSell Team",
-  ].join("\\n");
+  ].join("\n");
 
   const mailOptions = {
     from: '"HowToSell" <howtosell.inquiries@gmail.com>',
     to: "babar@howtosell.io",
-    // Burasi degistirilecek
-    subject: `New Customer Lead | ${fullName.replace(/[\\r\\n]/g, " ")}`,
+    subject: `New Customer Lead | ${fullName.replace(/[\r\n]+/g, " ")}`,
     html,
     text: plainText,
   };

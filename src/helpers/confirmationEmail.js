@@ -13,13 +13,18 @@ const transporter = nodemailer.createTransport({
     user: "howtosell.inquiries@gmail.com",
     pass: process.env.pass,
   },
-  connectionTimeout: 60 * 1000,
+  connectionTimeout: 5000,
+  greetingTimeout: 5000,
+  socketTimeout: 7000,
 });
 
 const capitalizeFirstLetter = (value = "") => {
   const text = String(value).trim();
   if (!text) return "";
-  return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+  return text
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
 };
 
 const escapeHtml = (value = "") =>
